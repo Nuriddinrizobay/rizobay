@@ -187,7 +187,7 @@ function calcHtml(p){const q=cart[p.id]||0;return q>0?`${kg(q)} × ${num(price(p
 function drawList(){
 const ps=type==='Hammasi'?P:P.filter(p=>p.t===type);
 $('list').innerHTML=ps.map(p=>{const open=cart[p.id]!==undefined,q=cart[p.id]||0;return `<div class="item${open?' sel':''}">
-<div class="row1">${p.img?`<img class="bag photo" src="img/${p.id}.jpg?v=2" alt="${esc(p.n)} qopi" loading="lazy" width="64" height="80">`:`<span class="bag" style="background:${p.c}" aria-hidden="true">${esc(p.k)}</span>`}
+<div class="row1">${p.img?`<img class="bag photo" src="img/${p.id}.jpg?v=3" alt="${esc(p.n)} qopi" loading="lazy" width="64" height="80">`:`<span class="bag" style="background:${p.c}" aria-hidden="true">${esc(p.k)}</span>`}
 <span class="info"><b>${esc(p.n)}</b><small>${esc(p.s||p.t)} · 1 kg narxi</small></span>
 <span class="price">${som(price(p))}<small>${pay==='naqd'?'naqd':'o\'tkazma'}</small></span></div>
 ${open?`<div class="qty"><label for="q-${p.id}">Necha kilogramm? (1 – 200 000 kg)</label>
