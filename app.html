@@ -33,7 +33,7 @@ main{padding:8px 16px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
 .item.sel{border-color:var(--g);box-shadow:0 0 0 2px var(--g) inset}
 .row1{display:flex;gap:12px;align-items:center}
-.bag{flex:none;width:52px;height:60px;border-radius:9px 9px 13px 13px;display:grid;place-items:center;font:800 11px Inter,sans-serif;color:#fff;text-align:center;line-height:1.1;padding:3px}
+.bag{flex:none;width:52px;height:60px;border-radius:9px 9px 13px 13px;display:grid;place-items:center;font:800 11px Inter,sans-serif;color:#fff;text-align:center;line-height:1.1;padding:3px}.bag.photo{width:64px;height:80px;padding:0;border-radius:10px;object-fit:cover;background:#f2f2f2;box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .info{flex:1}
 .info b{display:block;font-size:16px}
 .info small{color:var(--mute);font-size:13px}
@@ -104,7 +104,7 @@ label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
 <div class="wrap">
 <div class="pay" role="group" aria-label="To'lov turi">
 <button type="button" id="payNaqd" aria-pressed="true">💵 Naqd pul</button>
-<button type="button" id="payPer" aria-pressed="false">💳 Perechisleniye</button>
+<button type="button" id="payPer" aria-pressed="false">💳 Pul o'tkazish</button>
 </div>
 <div class="chips" id="chips"></div>
 </div>
@@ -127,7 +127,7 @@ label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
 <h2 id="dlgT">Buyurtmani tasdiqlash</h2>
 <div class="lines" id="dlgLines"></div>
 <label>To'lov turi</label>
-<div class="seg"><button type="button" id="dNaqd" aria-pressed="true">💵 Naqd</button><button type="button" id="dPer" aria-pressed="false">💳 Perechisleniye</button></div>
+<div class="seg"><button type="button" id="dNaqd" aria-pressed="true">💵 Naqd</button><button type="button" id="dPer" aria-pressed="false">💳 Pul o'tkazish</button></div>
 <label for="name">Ismingiz</label><input id="name" autocomplete="name" placeholder="Ism familiya">
 <label for="phone">Telefon raqam</label><input id="phone" type="tel" autocomplete="tel" placeholder="+998 90 123 45 67">
 <label for="addr">Manzil</label><input id="addr" autocomplete="street-address" placeholder="Tuman, qishloq">
@@ -148,20 +148,20 @@ label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
 {
 const HOOK='https://hooks.zapier.com/hooks/catch/29859718/yXxd1Pa9wpN3EKog/';
 const P=[
-{id:'karbamid_navoiy',n:'Navoiy karbamid',t:'Karbamid',c:'#2f7fd1',k:'KARB',naqd:5100,per:5400},
+{id:'karbamid_navoiy',img:1,n:'Navoiy karbamid',t:'Karbamid',c:'#2f7fd1',k:'KARB',naqd:5100,per:5400},
 {id:'karbamid_chirchiq',n:'Chirchiq karbamid',t:'Karbamid',c:'#2b6cb0',k:'KARB',naqd:5000,per:5300},
-{id:'selitra',n:"Farg'ona selitra",t:'Selitra',c:'#d0632f',k:'SEL',naqd:4200,per:4400},
+{id:'selitra',img:1,n:"Farg'ona selitra",t:'Selitra',c:'#d0632f',k:'SEL',naqd:4200,per:4400},
 {id:'sulfat',n:'Chirchiq ammoniy sulfat',t:'Sulfat',c:'#7a5cc2',k:'SULF',naqd:3600,per:3900},
 {id:'amofos_olmaliq',n:'Olmaliq amofos',t:'Amofos',c:'#b8862b',k:'AMOF',naqd:9800,per:10400},
-{id:'amofos_qozoq',n:'Qozoq amofos',t:'Amofos',c:'#a77722',k:'AMOF',naqd:9600,per:10200},
-{id:'amofos_12_52',n:'Rossiya amofos 12-52',t:'Amofos',c:'#c4392f',k:'12-52',naqd:13300,per:13690},
+{id:'amofos_qozoq',img:1,n:'Qozoq amofos',t:'Amofos',c:'#a77722',k:'AMOF',naqd:9600,per:10200},
+{id:'amofos_12_52',img:1,n:'Rossiya amofos 12-52',t:'Amofos',c:'#c4392f',k:'12-52',naqd:13300,per:13690},
 {id:'rossiya_10_46',n:'Rossiya 10-46',t:'Rossiya',c:'#c4392f',k:'10-46',naqd:10800,per:11000},
-{id:'rossiya_12_61',n:'Rossiya 12-61',t:'Rossiya',c:'#a52d25',k:'12-61',naqd:25500,per:26500,s:'25 kg qop'},
-{id:'npk_10_26_26',n:'Rossiya NPK 10-26-26',t:'NPK',c:'#2f9e4f',k:'10-26-26',naqd:10100,per:10400},
-{id:'npk_15_15_15',n:'Rossiya NPK 15-15-15',t:'NPK',c:'#26853f',k:'15-15-15',naqd:9800,per:10000},
-{id:'superfosfat',n:'Indorama superfosfat',t:'Superfosfat',c:'#5f6b73',k:'SUPER',naqd:2900,per:3000},
+{id:'rossiya_12_61',img:1,n:'Rossiya 12-61',t:'Rossiya',c:'#a52d25',k:'12-61',naqd:25500,per:26500,s:'25 kg qop'},
+{id:'npk_10_26_26',img:1,n:'Rossiya NPK 10-26-26',t:'NPK',c:'#2f9e4f',k:'10-26-26',naqd:10100,per:10400},
+{id:'npk_15_15_15',img:1,n:'Rossiya NPK 15-15-15',t:'NPK',c:'#26853f',k:'15-15-15',naqd:9800,per:10000},
+{id:'superfosfat',img:1,n:'Indorama superfosfat',t:'Superfosfat',c:'#5f6b73',k:'SUPER',naqd:2900,per:3000},
 {id:'kaliy_dehqonobod',n:'Dehqonobod kaliy',t:'Kaliy',c:'#c2417a',k:'KALIY',naqd:4000,per:4300},
-{id:'kaliy_ifoda',n:'Kaliy Ifoda (granula)',t:'Kaliy',c:'#a8356a',k:'KALIY',naqd:5500,per:6000}];
+{id:'kaliy_ifoda',img:1,n:'Kaliy Ifoda (granula)',t:'Kaliy',c:'#a8356a',k:'KALIY',naqd:5500,per:6000}];
 const PRE=[100,500,1000,2000,5000,10000,50000,100000];
 const MAXKG=200000;
 const MONTHS=['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
@@ -187,16 +187,16 @@ function calcHtml(p){const q=cart[p.id]||0;return q>0?`${kg(q)} × ${num(price(p
 function drawList(){
 const ps=type==='Hammasi'?P:P.filter(p=>p.t===type);
 $('list').innerHTML=ps.map(p=>{const open=cart[p.id]!==undefined,q=cart[p.id]||0;return `<div class="item${open?' sel':''}">
-<div class="row1"><span class="bag" style="background:${p.c}" aria-hidden="true">${esc(p.k)}</span>
+<div class="row1">${p.img?`<img class="bag photo" src="img/${p.id}.jpg" alt="${esc(p.n)} qopi" loading="lazy" width="64" height="80">`:`<span class="bag" style="background:${p.c}" aria-hidden="true">${esc(p.k)}</span>`}
 <span class="info"><b>${esc(p.n)}</b><small>${esc(p.s||p.t)} · 1 kg narxi</small></span>
-<span class="price">${som(price(p))}<small>${pay==='naqd'?'naqd':'perech.'}</small></span></div>
+<span class="price">${som(price(p))}<small>${pay==='naqd'?'naqd':'o\'tkazma'}</small></span></div>
 ${open?`<div class="qty"><label for="q-${p.id}">Necha kilogramm? (1 – 200 000 kg)</label>
 <div class="kgrow"><input id="q-${p.id}" data-id="${p.id}" inputmode="numeric" placeholder="masalan 500" value="${q||''}"><span>kg</span><button type="button" data-del="${p.id}" aria-label="Savatdan olib tashlash">✕</button></div>
 <div class="presets">${PRE.map(v=>`<button type="button" data-set="${v}" data-id="${p.id}">${num(v)} kg</button>`).join('')}</div>
 <div class="calc" id="c-${p.id}">${calcHtml(p)}</div></div>`:`<button type="button" class="add" data-open="${p.id}">＋ Savatga qo'shish</button>`}
 </div>`}).join('');
 }
-function drawSum(){const c=chosen();$('sumLabel').textContent=c.length?`${c.length} xil · ${kg(c.reduce((a,p)=>a+cart[p.id],0))}`:"Savat bo'sh — o'g'itni tanlang";$('sumVal').textContent=(pay==='naqd'?'Naqd: ':'Perech.: ')+som(total());$('orderBtn').disabled=!c.length}
+function drawSum(){const c=chosen();$('sumLabel').textContent=c.length?`${c.length} xil · ${kg(c.reduce((a,p)=>a+cart[p.id],0))}`:"Savat bo'sh — o'g'itni tanlang";$('sumVal').textContent=(pay==='naqd'?'Naqd: ':'Pul o\'tkazish: ')+som(total());$('orderBtn').disabled=!c.length}
 function setKg(id,v){v=Math.round(Number(v)||0);if(v>MAXKG)v=MAXKG;if(v<0)v=0;cart[id]=v;const p=P.find(x=>x.id===id);const c=$('c-'+id);if(c&&p)c.innerHTML=calcHtml(p);drawSum()}
 
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b){type=b.dataset.t;drawChips();drawList()}});
@@ -241,11 +241,11 @@ const groups={};history.forEach(o=>{const d=new Date(o.t),k=d.getFullYear()*12+d
 el.innerHTML=`<div class="stats">
 <div class="stat"><b>${som(sumOf(thisMonth))}</b><span>Shu oyda (${MONTHS[now.getMonth()]}) · ${thisMonth.length} ta buyurtma</span></div>
 <div class="stat"><b>${som(sumOf(thisYear))}</b><span>${now.getFullYear()}-yil · ${thisYear.length} ta buyurtma</span></div></div>`+
-Object.keys(groups).sort((a,b)=>b-a).map(k=>{const os=groups[k],y=Math.floor(k/12),m=k%12;return `<div class="month">${MONTHS[m]} ${y}<span>${os.length} ta · ${som(sumOf(os))}</span></div>`+os.map(o=>`<div class="order"><div class="h"><span>№${esc(o.id||'')} · ${fmtDate(o.t)}</span><span>${o.p==='per'?'💳 Perechisleniye':'💵 Naqd'}</span></div>
+Object.keys(groups).sort((a,b)=>b-a).map(k=>{const os=groups[k],y=Math.floor(k/12),m=k%12;return `<div class="month">${MONTHS[m]} ${y}<span>${os.length} ta · ${som(sumOf(os))}</span></div>`+os.map(o=>`<div class="order"><div class="h"><span>№${esc(o.id||'')} · ${fmtDate(o.t)}</span><span>${o.p==='per'?'💳 Pul o\'tkazish':'💵 Naqd'}</span></div>
 <div class="t">${som(o.s)}</div><ul>${(o.i||[]).map(x=>`<li>${esc(x[0])} — ${kg(x[1])} × ${num(x[2])}</li>`).join('')}</ul></div>`).join('')}).join('');
 }
 
-function drawDlg(){const c=chosen();$('dlgLines').innerHTML=c.map(p=>`<div><span>${esc(p.n)} · ${kg(cart[p.id])}</span><b>${som(cart[p.id]*price(p))}</b></div>`).join('')+`<div style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><span>Jami (${pay==='naqd'?'naqd':'perechisleniye'})</span><b>${som(total())}</b></div>`}
+function drawDlg(){const c=chosen();$('dlgLines').innerHTML=c.map(p=>`<div><span>${esc(p.n)} · ${kg(cart[p.id])}</span><b>${som(cart[p.id]*price(p))}</b></div>`).join('')+`<div style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><span>Jami (${pay==='naqd'?'naqd':'pul o\'tkazish'})</span><b>${som(total())}</b></div>`}
 function openDlg(){loadProfile();drawDlg();$('err').textContent='';$('formBox').hidden=false;$('okBox').hidden=true;$('over').hidden=false}
 function closeDlg(){$('over').hidden=true}
 $('orderBtn').addEventListener('click',openDlg);
