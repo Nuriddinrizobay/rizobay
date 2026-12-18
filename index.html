@@ -87,12 +87,16 @@ label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
 .order .t{font-weight:800;font-size:17px;margin-top:6px}
 .order ul{margin:6px 0 0;padding-left:18px;font-size:14px}
 .empty{color:var(--mute);text-align:center;padding:30px 10px}
+.hours{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;font-weight:600;color:#fff;opacity:.95}
+.hours i{font-style:normal;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.hours i.on{background:#c8f2d4;color:#14532d}.hours i.off{background:#ffd9d6;color:#7f1d1d}
 </style>
 </head>
 <body>
 <header>
 <div class="wrap">
 <div class="brand"><span class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f6f37" stroke-width="2.2" stroke-linecap="round"><path d="M12 21V11"/><path d="M12 11C12 7 9 4 4 4c0 5 3 7 8 7z"/><path d="M12 14c0-4 3-7 8-7 0 5-3 7-8 7z"/></svg></span>Rizo Bay o'g'itlar</div>
+<div class="hours">🕗 Ish vaqti: 08:00 – 16:30 <i id="openNow"></i></div>
 <div class="tabs" role="tablist">
 <button type="button" id="tabCat" role="tab" aria-selected="true">🛒 Katalog</button>
 <button type="button" id="tabHist" role="tab" aria-selected="false">📋 Buyurtmalarim</button>
@@ -109,7 +113,7 @@ label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
 <div class="chips" id="chips"></div>
 </div>
 <main><div class="wrap"><div class="list" id="list"></div>
-<p class="note">Narxlar 1 kg uchun. Savollar uchun: +998 77 235 72 71</p></div></main>
+<p class="note">Narxlar 1 kg uchun. Savollar uchun: +998 77 235 72 71<br>Ish vaqti: 08:00 – 16:30. Ish vaqtidan keyin berilgan buyurtmalar ertasi kuni ertalab ko'rib chiqiladi.</p></div></main>
 </section>
 
 <section id="viewHist" hidden>
@@ -276,6 +280,9 @@ try{TG&&TG.HapticFeedback&&TG.HapticFeedback.notificationOccurred('success')}cat
 sending=false;$('send').disabled=false;$('send').textContent='✅ Buyurtma berish';
 });
 
+// Ish vaqti (Toshkent/Samarqand vaqti, UTC+5): 08:00 – 16:30
+function drawOpen(){const d=new Date(Date.now()+5*3600e3),m=d.getUTCHours()*60+d.getUTCMinutes(),on=m>=480&&m<990,el=$('openNow');el.textContent=on?'Hozir ochiq':'Hozir yopiq';el.className=on?'on':'off'}
+drawOpen();setInterval(drawOpen,60000);
 drawChips();drawList();drawSum();
 loadHistory(()=>{if(!$('viewHist').hidden)drawHist()});
 }
