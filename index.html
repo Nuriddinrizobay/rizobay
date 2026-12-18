@@ -98,6 +98,13 @@ label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
 .mi{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;text-decoration:none;cursor:pointer;min-height:56px}
 .mi:last-child{border-bottom:0}.mi .e{width:24px;text-align:center;font-size:19px;flex:none}.mi .l{flex:1;font-weight:600}.mi .v{color:var(--mute);font-size:14px;text-align:right;max-width:55%}.mi .v.g{color:var(--g);font-weight:600}
 .locbtn{margin-top:8px;width:100%}
+.steps{display:flex;gap:4px;margin-top:10px}.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--g)}
+.stl{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-top:6px;color:var(--mute)}.stl b{color:var(--ink)}
+.stl.bad b{color:var(--red)}
+.got{margin-top:10px;background:var(--soft);border-radius:12px;padding:12px}.got p{margin:0 0 8px;font-weight:700}
+.got .rowb{margin-top:0}.got .btn{padding:10px;min-height:44px;font-size:15px}
+.done{margin-top:10px;color:var(--acc);font-weight:700}
+
 
 .hours{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;font-weight:600;color:#fff;opacity:.95}
 .hours i{font-style:normal;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700}
@@ -192,7 +199,7 @@ label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
 <div class="big">✅</div>
 <h2>Buyurtmangiz yuborildi!</h2>
 <p id="okText" style="color:var(--mute)"></p>
-<p class="note">Tasdiq xabari Telegram'dagi botga keladi. Buyurtmangiz «Buyurtmalarim» bo'limida saqlanib turadi.</p>
+<p class="note">Tasdiq xabari Telegram'dagi botga keladi. Buyurtmangiz bosqichlarini «Buyurtmalar» bo'limida kuzatib boring.</p>
 <div class="rowb"><button class="btn" type="button" id="okDone">Yaxshi</button></div>
 </div>
 </div>
@@ -266,7 +273,7 @@ function setPay(p){pay=p;for(const [a,b] of [['payNaqd','payPer'],['dNaqd','dPer
 $('payNaqd').addEventListener('click',()=>setPay('naqd'));$('payPer').addEventListener('click',()=>setPay('per'));
 $('dNaqd').addEventListener('click',()=>setPay('naqd'));$('dPer').addEventListener('click',()=>setPay('per'));
 
-function show(v){$('viewCat').hidden=v!=='cat';$('viewHist').hidden=v!=='hist';$('viewProf').hidden=v!=='prof';$('sheet').hidden=v!=='cat';$('tabCat').setAttribute('aria-selected',v==='cat');$('tabHist').setAttribute('aria-selected',v==='hist');$('tabProf').setAttribute('aria-selected',v==='prof');if(v==='hist')drawHist();if(v==='prof')drawProf();window.scrollTo(0,0)}
+function show(v){$('viewCat').hidden=v!=='cat';$('viewHist').hidden=v!=='hist';$('viewProf').hidden=v!=='prof';$('sheet').hidden=v!=='cat';$('tabCat').setAttribute('aria-selected',v==='cat');$('tabHist').setAttribute('aria-selected',v==='hist');$('tabProf').setAttribute('aria-selected',v==='prof');if(v==='hist'){drawHist();loadStatuses();clearInterval(stTimer);stTimer=setInterval(loadStatuses,30000)}else{clearInterval(stTimer)}if(v==='prof')drawProf();window.scrollTo(0,0)}
 $('tabCat').addEventListener('click',()=>show('cat'));$('tabHist').addEventListener('click',()=>show('hist'));$('tabProf').addEventListener('click',()=>show('prof'));
 
 // Buyurtmalar tarixi: Telegram bulut xotirasida (har bir mijozga alohida) va telefonda saqlanadi
@@ -316,7 +323,7 @@ el.innerHTML=`<div class="stats">
 <div class="stat"><b>${som(sumOf(thisMonth))}</b><span>Shu oyda (${MONTHS[now.getMonth()]}) · ${thisMonth.length} ta buyurtma</span></div>
 <div class="stat"><b>${som(sumOf(thisYear))}</b><span>${now.getFullYear()}-yil · ${thisYear.length} ta buyurtma</span></div></div>`+
 Object.keys(groups).sort((a,b)=>b-a).map(k=>{const os=groups[k],y=Math.floor(k/12),m=k%12;return `<div class="month">${MONTHS[m]} ${y}<span>${os.length} ta · ${som(sumOf(os))}</span></div>`+os.map(o=>`<div class="order"><div class="h"><span>№${esc(o.id||'')} · ${fmtDate(o.t)}</span><span>${o.p==='per'?'💳 Pul o\'tkazish':'💵 Naqd'}</span></div>
-<div class="t">${som(o.s)}</div><ul>${(o.i||[]).map(x=>`<li>${esc(x[0])} — ${kg(x[1])} × ${num(x[2])}</li>`).join('')}</ul></div>`).join('')}).join('');
+<div class="t">${som(o.s)}</div><ul>${(o.i||[]).map(x=>`<li>${esc(x[0])} — ${kg(x[1])} × ${num(x[2])}</li>`).join('')}</ul>${track(o)}</div>`).join('')}).join('');
 }
 
 function drawDlg(){const c=chosen();$('dlgLines').innerHTML=c.map(p=>`<div><span>${esc(p.n)} · ${kg(cart[p.id])}</span><b>${som(cart[p.id]*price(p))}</b></div>`).join('')+`<div style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><span>Jami (${pay==='naqd'?'naqd':'pul o\'tkazish'})</span><b>${som(total())}</b></div>`}
@@ -354,6 +361,28 @@ sending=false;$('send').disabled=false;$('send').textContent='✅ Buyurtma beris
 // Ish vaqti (Toshkent/Samarqand vaqti, UTC+5): 08:00 – 16:30
 function drawOpen(){const d=new Date(Date.now()+5*3600e3),m=d.getUTCHours()*60+d.getUTCMinutes(),on=m>=480&&m<990,el=$('openNow');el.textContent=on?'Hozir ochiq':'Hozir yopiq';el.className=on?'on':'off'}
 drawOpen();setInterval(drawOpen,60000);
+// Buyurtma bosqichlari: bot holatni Zapier xotirasiga yozadi, ilova shu yerdan o'qiydi
+const STORE_URL='https://store.zapier.com/api/records?secret=e398af03-d0fa-420c-84bb-22d42fa1da9b';
+const STAGES=['Qabul qilindi','Yuklanmoqda',"Yo'lga chiqdi",'Yetib keldi','Yetkazildi'];
+let ST={},stTimer=null;
+async function loadStatuses(){try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),8000);const r=await fetch(STORE_URL,{signal:ctl.signal,cache:'no-store'});clearTimeout(t);if(!r.ok)return;const d=await r.json();const m={};for(const k in d){const x=k.match(/^o_(\d+)$/);if(x)m[x[1]]=String(d[k])}ST=m;if(!$('viewHist').hidden)drawHist()}catch(e){}}
+function track(o){
+const raw=ST[o.id];const s=raw==null?-1:Number(raw);if(raw==null&&!o.got&&Date.now()-o.t>3*864e5)return '';
+if(s===6)return `<div class="stl bad"><b>🙏 Uzr, mahsulot qolmagan</b><span>Biz siz bilan bog'lanamiz</span></div>`;
+const n=Math.max(0,Math.min(5,s));
+const bar=`<div class="steps">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`;
+const lab=n>0?`<div class="stl"><b>${n}/5 · ${STAGES[n-1]}</b><span>${n<5?'Keyingi: '+STAGES[n]:''}</span></div>`:`<div class="stl"><b>⏳ Yuborildi</b><span>Tasdiqlanishini kuting</span></div>`;
+let extra='';
+if(o.got)extra=`<div class="done">🎉 Sizga yetkazildi. Xaridingiz uchun rahmat!</div>`;
+else if(o.bad)extra=`<div class="done" style="color:var(--red)">⚠️ Muammo haqida xabar berdingiz — siz bilan tez orada bog'lanamiz. <a href="tel:+998785555566">+998 78 555 55 66</a></div>`;
+else if(n>=4)extra=`<div class="got"><p>Buyurtmani oldingizmi?</p><div class="rowb"><button class="btn ghost" type="button" data-fb="bad" data-o="${esc(o.id)}">Muammo bor</button><button class="btn" type="button" data-fb="ok" data-o="${esc(o.id)}">Ha, oldim</button></div></div>`;
+return bar+lab+extra}
+$('hist').addEventListener('click',async e=>{const b=e.target.closest('[data-fb]');if(!b)return;const o=history.find(x=>String(x.id)===b.dataset.o);if(!o)return;const ok=b.dataset.fb==='ok';
+let note='';if(!ok){try{note=(window.prompt("Qanday muammo? Qisqacha yozing:")||'').slice(0,300)}catch(_){}}
+b.disabled=true;
+try{await fetch(HOOK,{method:'POST',mode:'no-cors',body:new URLSearchParams({kind:'feedback',ans:ok?'ok':'bad',oid:String(o.id),note,uid:user?String(user.id):'',tgname:user?[user.first_name,user.last_name].filter(Boolean).join(' '):'',name:prof.n||''})})}catch(_){}
+if(ok){o.got=1;ST[o.id]='5'}else o.bad=1;saveOrder(o);drawHist();try{TG&&TG.HapticFeedback&&TG.HapticFeedback.notificationOccurred(ok?'success':'warning')}catch(_){}});
+
 initProf(()=>{if(!$('viewProf').hidden)drawProf()});
 drawChips();drawList();drawSum();
 loadHistory(()=>{if(!$('viewHist').hidden)drawHist()});
