@@ -20,7 +20,7 @@ header{background:var(--gd);color:#fff;padding:calc(14px + env(safe-area-inset-t
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
 .logo{width:38px;height:38px;border-radius:11px;background:#fff;display:grid;place-items:center;flex:none}
 .tabs{display:flex;gap:6px;margin-top:12px;background:rgba(255,255,255,.14);padding:4px;border-radius:12px}
-.tabs button{flex:1;border:0;border-radius:9px;min-height:42px;font:700 15px Inter,sans-serif;background:transparent;color:#fff;cursor:pointer}
+.tabs button{flex:1;border:0;border-radius:9px;min-height:42px;font:700 14px Inter,sans-serif;white-space:nowrap;padding:0 4px;background:transparent;color:#fff;cursor:pointer}
 .tabs button[aria-selected=true]{background:#fff;color:var(--gd)}
 .pay{display:flex;gap:6px;margin:12px 16px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
 .pay button{flex:1;border:0;border-radius:9px;min-height:42px;font:600 15px Inter,sans-serif;background:transparent;color:var(--ink);cursor:pointer}
@@ -87,6 +87,18 @@ label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
 .order .t{font-weight:800;font-size:17px;margin-top:6px}
 .order ul{margin:6px 0 0;padding-left:18px;font-size:14px}
 .empty{color:var(--mute);text-align:center;padding:30px 10px}
+.pcard{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#1f6f37,#2f9e4f 60%,#3f7f9e);color:#fff;border-radius:22px;padding:18px 16px;margin-top:8px}
+.ava{width:72px;height:72px;border-radius:50%;flex:none;object-fit:cover;border:3px solid rgba(255,255,255,.7);background:#fff;color:var(--gd);display:grid;place-items:center;font:800 28px Inter,sans-serif;overflow:hidden}
+.pcard .pn{flex:1}.pcard .pn b{display:block;font-size:20px}.pcard .pn span{opacity:.9;font-size:15px}
+.edit{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:20px;cursor:pointer;flex:none}
+.invite{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px;color:var(--ink);font:inherit;cursor:pointer}
+.invite .ic{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#4f8cff,#7a5cff);display:grid;place-items:center;font-size:22px;flex:none}
+.invite b{display:block}.invite small{color:var(--mute)}
+.menu{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:12px;overflow:hidden}
+.mi{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;text-decoration:none;cursor:pointer;min-height:56px}
+.mi:last-child{border-bottom:0}.mi .e{width:24px;text-align:center;font-size:19px;flex:none}.mi .l{flex:1;font-weight:600}.mi .v{color:var(--mute);font-size:14px;text-align:right;max-width:55%}.mi .v.g{color:var(--g);font-weight:600}
+.locbtn{margin-top:8px;width:100%}
+
 .hours{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;font-weight:600;color:#fff;opacity:.95}
 .hours i{font-style:normal;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700}
 .hours i.on{background:#c8f2d4;color:#14532d}.hours i.off{background:#ffd9d6;color:#7f1d1d}
@@ -99,7 +111,8 @@ label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
 <div class="hours">🕗 Ish vaqti: 08:00 – 16:30 <i id="openNow"></i></div>
 <div class="tabs" role="tablist">
 <button type="button" id="tabCat" role="tab" aria-selected="true">🛒 Katalog</button>
-<button type="button" id="tabHist" role="tab" aria-selected="false">📋 Buyurtmalarim</button>
+<button type="button" id="tabHist" role="tab" aria-selected="false">📋 Buyurtmalar</button>
+<button type="button" id="tabProf" role="tab" aria-selected="false">👤 Profil</button>
 </div>
 </div>
 </header>
@@ -120,6 +133,40 @@ label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
 <main><div class="wrap" id="hist"></div></main>
 </section>
 
+<section id="viewProf" hidden>
+<main><div class="wrap">
+<div class="pcard"><span class="ava" id="pAva">?</span><span class="pn"><b id="pName">Mijoz</b><span id="pPhone">Telefon kiritilmagan</span></span><button class="edit" id="pEdit" type="button" aria-label="Ma'lumotlarni tahrirlash">✏️</button></div>
+<button class="invite" id="pInvite" type="button"><span class="ic">🎁</span><span style="flex:1"><b>Do'stlarni taklif qiling</b><small>Botni do'stlaringizga ulashing</small></span><span aria-hidden="true">›</span></button>
+<div class="menu">
+<button class="mi" id="pInfo" type="button"><span class="e">👤</span><span class="l">Ma'lumotlarim</span><span class="v" id="pInfoV">›</span></button>
+<button class="mi" id="pAddr" type="button"><span class="e">📍</span><span class="l">Manzilim</span><span class="v" id="pAddrV">Kiritilmagan</span></button>
+<button class="mi" id="pLoc" type="button"><span class="e">🧭</span><span class="l">Lokatsiyam</span><span class="v" id="pLocV">Aniqlash</span></button>
+<div class="mi"><span class="e">💳</span><span class="l">To'lov usullari</span><span class="v">Naqd · Pul o'tkazish</span></div>
+<div class="mi"><span class="e">🕗</span><span class="l">Ish vaqti</span><span class="v g" id="pHours">08:00 – 16:30</span></div>
+</div>
+<div class="menu">
+<a class="mi" id="pShop" href="https://www.google.com/maps/search/?api=1&query=Ibrohim+Savdo+Jomashuy+Mingbuloq+Namangan" target="_blank" rel="noopener"><span class="e">🏪</span><span class="l">Do'konimiz</span><span class="v">Ibrohim Savdo, Jomashuy ›</span></a>
+<a class="mi" href="tel:+998772357271"><span class="e">📞</span><span class="l">Yordam</span><span class="v">+998 77 235 72 71</span></a>
+<a class="mi" id="pBot" href="https://t.me/Nuriddin_ogit_bot" target="_blank" rel="noopener"><span class="e">✈️</span><span class="l">Telegram bot</span><span class="v">@Nuriddin_ogit_bot</span></a>
+</div>
+<p class="note" style="text-align:center">Rizo Bay o'g'itlar · Namangan viloyati, Mingbuloq tumani</p>
+</div></main>
+</section>
+
+<div class="over" id="pOver" hidden>
+<div class="panel" role="dialog" aria-modal="true" aria-labelledby="pT">
+<h2 id="pT">Ma'lumotlarim</h2>
+<div style="display:flex;align-items:center;gap:14px;margin-top:8px"><span class="ava" id="eAva" style="border-color:var(--line)">?</span>
+<div style="flex:1;display:flex;flex-direction:column;gap:6px"><label class="btn ghost" for="ePhoto" style="margin:0;text-align:center">📷 Rasm qo'yish</label><input id="ePhoto" type="file" accept="image/*" hidden><button class="btn ghost" id="eDelPhoto" type="button" style="padding:8px">Rasmni olib tashlash</button></div></div>
+<label for="eName">Ismingiz</label><input id="eName" autocomplete="name" placeholder="Ism familiya">
+<label for="ePhone">Telefon raqam</label><input id="ePhone" type="tel" autocomplete="tel" placeholder="+998 90 123 45 67">
+<label for="eAddr">Manzil</label><input id="eAddr" autocomplete="street-address" placeholder="Tuman, qishloq">
+<button class="btn ghost locbtn" id="eLoc" type="button">📍 Lokatsiyamni aniqlash</button>
+<p class="note" id="eLocV"></p>
+<div class="rowb"><button class="btn" id="eSave" type="button">Saqlash</button><button class="btn ghost" id="eClose" type="button">Orqaga</button></div>
+</div>
+</div>
+
 <div class="sheet" id="sheet"><div class="wrap">
 <div class="sum"><small id="sumLabel">Savat bo'sh</small><b id="sumVal">0 so'm</b></div>
 <button class="btn" id="orderBtn" type="button" disabled style="flex:none">Buyurtma</button>
@@ -135,6 +182,8 @@ label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
 <label for="name">Ismingiz</label><input id="name" autocomplete="name" placeholder="Ism familiya">
 <label for="phone">Telefon raqam</label><input id="phone" type="tel" autocomplete="tel" placeholder="+998 90 123 45 67">
 <label for="addr">Manzil</label><input id="addr" autocomplete="street-address" placeholder="Tuman, qishloq">
+<button class="btn ghost locbtn" id="dLoc" type="button">📍 Lokatsiyamni yuborish</button>
+<p class="note" id="dLocV" style="margin-top:6px"></p>
 <div class="err" id="err" role="status"></div>
 <div class="rowb"><button class="btn" id="send" type="button">✅ Buyurtma berish</button><button class="btn ghost" type="button" id="close">Orqaga</button></div>
 </div>
@@ -216,8 +265,8 @@ function setPay(p){pay=p;for(const [a,b] of [['payNaqd','payPer'],['dNaqd','dPer
 $('payNaqd').addEventListener('click',()=>setPay('naqd'));$('payPer').addEventListener('click',()=>setPay('per'));
 $('dNaqd').addEventListener('click',()=>setPay('naqd'));$('dPer').addEventListener('click',()=>setPay('per'));
 
-function show(v){const h=v==='hist';$('viewCat').hidden=h;$('viewHist').hidden=!h;$('sheet').hidden=h;$('tabCat').setAttribute('aria-selected',!h);$('tabHist').setAttribute('aria-selected',h);if(h)drawHist();window.scrollTo(0,0)}
-$('tabCat').addEventListener('click',()=>show('cat'));$('tabHist').addEventListener('click',()=>show('hist'));
+function show(v){$('viewCat').hidden=v!=='cat';$('viewHist').hidden=v!=='hist';$('viewProf').hidden=v!=='prof';$('sheet').hidden=v!=='cat';$('tabCat').setAttribute('aria-selected',v==='cat');$('tabHist').setAttribute('aria-selected',v==='hist');$('tabProf').setAttribute('aria-selected',v==='prof');if(v==='hist')drawHist();if(v==='prof')drawProf();window.scrollTo(0,0)}
+$('tabCat').addEventListener('click',()=>show('cat'));$('tabHist').addEventListener('click',()=>show('hist'));$('tabProf').addEventListener('click',()=>show('prof'));
 
 // Buyurtmalar tarixi: Telegram bulut xotirasida (har bir mijozga alohida) va telefonda saqlanadi
 const CS=TG&&TG.CloudStorage&&TG.isVersionAtLeast&&TG.isVersionAtLeast('6.9')?TG.CloudStorage:null;
@@ -230,8 +279,28 @@ if(!CS)return;
 try{CS.getKeys((err,keys)=>{if(err||!keys)return;const ok=keys.filter(k=>/^o_\d+$/.test(k));if(!ok.length)return;CS.getItems(ok,(e2,vals)=>{if(e2||!vals)return;const map={};history.forEach(o=>map[o.t]=o);for(const k in vals){try{const o=JSON.parse(vals[k]);if(o&&o.t)map[o.t]=o}catch(_){}}history=Object.values(map).sort((a,b)=>b.t-a.t);lsSet('rb_orders',JSON.stringify(history.slice(0,300)));cb()})})}catch(e){}
 }
 function saveOrder(o){history=[o,...history.filter(x=>x.t!==o.t)];lsSet('rb_orders',JSON.stringify(history.slice(0,300)));if(CS){try{CS.setItem('o_'+o.t,JSON.stringify(o),()=>{})}catch(e){}}}
-function saveProfile(){const v=JSON.stringify({n:$('name').value.trim(),p:$('phone').value.trim(),a:$('addr').value.trim()});lsSet('rb_profile',v);if(CS){try{CS.setItem('profile',v,()=>{})}catch(e){}}}
-function loadProfile(){const fill=v=>{if(!v)return;if(!$('name').value&&v.n)$('name').value=v.n;if(!$('phone').value&&v.p)$('phone').value=v.p;if(!$('addr').value&&v.a)$('addr').value=v.a};try{fill(JSON.parse(lsGet('rb_profile')||'null'))}catch(e){}if(CS){try{CS.getItem('profile',(e,v)=>{if(!e&&v){try{fill(JSON.parse(v))}catch(_){}}})}catch(e){}}if(!$('name').value&&user)$('name').value=[user.first_name,user.last_name].filter(Boolean).join(' ')}
+let prof={n:'',p:'',a:'',l:null};
+function storeProf(){const v=JSON.stringify(prof);lsSet('rb_profile',v);if(CS){try{CS.setItem('profile',v,()=>{})}catch(e){}}}
+function saveProfile(){prof.n=$('name').value.trim();prof.p=$('phone').value.trim();prof.a=$('addr').value.trim();storeProf()}
+function initProf(cb){const take=v=>{if(v&&typeof v==='object'){prof={n:v.n||prof.n||'',p:v.p||prof.p||'',a:v.a||prof.a||'',l:v.l||prof.l||null}}};try{take(JSON.parse(lsGet('rb_profile')||'null'))}catch(e){}if(!prof.n&&user)prof.n=[user.first_name,user.last_name].filter(Boolean).join(' ');cb&&cb();if(CS){try{CS.getItem('profile',(e,v)=>{if(!e&&v){try{take(JSON.parse(v));cb&&cb()}catch(_){}}})}catch(e){}}}
+const mapUrl=l=>`https://maps.google.com/?q=${l.lat},${l.lng}`;
+function avaHtml(el){const ph=lsGet('rb_avatar')||(user&&user.photo_url)||'';if(ph){el.innerHTML=`<img src="${esc(ph)}" alt="" style="width:100%;height:100%;object-fit:cover">`}else{el.textContent=(prof.n||'M').trim().charAt(0).toUpperCase()}}
+function drawProf(){avaHtml($('pAva'));$('pName').textContent=prof.n||'Mijoz';$('pPhone').textContent=prof.p||'Telefon kiritilmagan';$('pAddrV').textContent=prof.a||'Kiritilmagan';$('pLocV').textContent=prof.l?'Saqlangan ✓':'Aniqlash';$('pInfoV').innerHTML=(prof.n&&prof.p)?'›':'<span style="color:var(--red)">●</span> ›';const o=$('openNow'),on=o&&o.className==='on';$('pHours').textContent='08:00 – 16:30 · '+(on?'ochiq':'yopiq');$('pHours').style.color=on?'var(--g)':'var(--red)';}
+function openProf(){$('eName').value=prof.n;$('ePhone').value=prof.p;$('eAddr').value=prof.a;$('eLocV').textContent=prof.l?'📍 Lokatsiya saqlangan':'';avaHtml($('eAva'));$('pOver').hidden=false}
+function closeProf(){$('pOver').hidden=true}
+['pEdit','pInfo','pAddr'].forEach(i=>$(i).addEventListener('click',openProf));
+$('eClose').addEventListener('click',closeProf);$('pOver').addEventListener('click',e=>{if(e.target===$('pOver'))closeProf()});
+$('eSave').addEventListener('click',()=>{prof.n=$('eName').value.trim();prof.p=$('ePhone').value.trim();prof.a=$('eAddr').value.trim();storeProf();closeProf();drawProf()});
+$('ePhoto').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const S=256,c=document.createElement('canvas');c.width=c.height=S;const k=Math.max(S/im.width,S/im.height),w=im.width*k,h=im.height*k;c.getContext('2d').drawImage(im,(S-w)/2,(S-h)/2,w,h);lsSet('rb_avatar',c.toDataURL('image/jpeg',.85));avaHtml($('eAva'));avaHtml($('pAva'))};im.src=r.result};r.readAsDataURL(f)});
+$('eDelPhoto').addEventListener('click',()=>{try{localStorage.removeItem('rb_avatar')}catch(e){}avaHtml($('eAva'));avaHtml($('pAva'))});
+function getLoc(done){const ok=(lat,lng)=>{prof.l={lat:+lat.toFixed(6),lng:+lng.toFixed(6)};storeProf();done(true)},bad=()=>done(false);
+const LM=TG&&TG.LocationManager;
+if(LM&&TG.isVersionAtLeast&&TG.isVersionAtLeast('8.0')){try{LM.init(()=>{if(!LM.isLocationAvailable){navGeo();return}LM.getLocation(d=>{d?ok(d.latitude,d.longitude):navGeo()})});return}catch(e){}}
+navGeo();function navGeo(){if(!navigator.geolocation){bad();return}navigator.geolocation.getCurrentPosition(p=>ok(p.coords.latitude,p.coords.longitude),bad,{enableHighAccuracy:true,timeout:15000})}}
+function locClick(out){out.textContent='⏳ Aniqlanmoqda…';getLoc(s=>{out.textContent=s?'📍 Lokatsiya saqlandi — buyurtma bilan birga yuboriladi':"Lokatsiyani aniqlab bo'lmadi. Telefonda joylashuv (GPS) yoqilganini tekshiring.";drawProf()})}
+$('eLoc').addEventListener('click',()=>locClick($('eLocV')));$('pLoc').addEventListener('click',()=>{openProf();locClick($('eLocV'))});
+$('pInvite').addEventListener('click',()=>{const u='https://t.me/share/url?url='+encodeURIComponent('https://t.me/Nuriddin_ogit_bot')+'&text='+encodeURIComponent("Rizo Bay — mineral o'g'itlar. Narxlar va buyurtma shu botda:");try{if(TG&&TG.openTelegramLink){TG.openTelegramLink(u);return}}catch(e){}window.open(u,'_blank')});
+function loadProfile(){if(!$('name').value)$('name').value=prof.n||'';if(!$('phone').value)$('phone').value=prof.p||'';if(!$('addr').value)$('addr').value=prof.a||'';$('dLocV').textContent=prof.l?'📍 Lokatsiya buyurtma bilan yuboriladi':''}
 
 function fmtDate(t){const d=new Date(t),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`}
 function drawHist(){
@@ -253,6 +322,7 @@ function drawDlg(){const c=chosen();$('dlgLines').innerHTML=c.map(p=>`<div><span
 function openDlg(){loadProfile();drawDlg();$('err').textContent='';$('formBox').hidden=false;$('okBox').hidden=true;$('over').hidden=false}
 function closeDlg(){$('over').hidden=true}
 $('orderBtn').addEventListener('click',openDlg);
+$('dLoc').addEventListener('click',()=>locClick($('dLocV')));
 $('close').addEventListener('click',closeDlg);
 $('over').addEventListener('click',e=>{if(e.target===$('over'))closeDlg()});
 $('okDone').addEventListener('click',()=>{closeDlg();show('hist')});
@@ -266,7 +336,7 @@ const c=chosen();if(!c.length){closeDlg();return}
 sending=true;$('send').disabled=true;$('send').textContent='Yuborilmoqda…';$('err').textContent='';
 const t=Date.now(),id=String(t).slice(-6);
 const items=c.map(p=>({n:p.n,kg:cart[p.id],price:price(p)}));
-const body=new URLSearchParams({uid:user?String(user.id):'',tgname:user?[user.first_name,user.last_name].filter(Boolean).join(' '):'',username:(user&&user.username)||'',name:$('name').value.trim(),phone,address:$('addr').value.trim(),pay,items:JSON.stringify(items),naqd:String(total('naqd')),per:String(total('per')),oid:id});
+const body=new URLSearchParams({uid:user?String(user.id):'',tgname:user?[user.first_name,user.last_name].filter(Boolean).join(' '):'',username:(user&&user.username)||'',name:$('name').value.trim(),phone,address:$('addr').value.trim()+(prof.l?`\n🗺 Lokatsiya: ${mapUrl(prof.l)}`:''),pay,items:JSON.stringify(items),naqd:String(total('naqd')),per:String(total('per')),oid:id});
 try{
 await fetch(HOOK,{method:'POST',mode:'no-cors',body});
 saveProfile();
@@ -283,6 +353,7 @@ sending=false;$('send').disabled=false;$('send').textContent='✅ Buyurtma beris
 // Ish vaqti (Toshkent/Samarqand vaqti, UTC+5): 08:00 – 16:30
 function drawOpen(){const d=new Date(Date.now()+5*3600e3),m=d.getUTCHours()*60+d.getUTCMinutes(),on=m>=480&&m<990,el=$('openNow');el.textContent=on?'Hozir ochiq':'Hozir yopiq';el.className=on?'on':'off'}
 drawOpen();setInterval(drawOpen,60000);
+initProf(()=>{if(!$('viewProf').hidden)drawProf()});
 drawChips();drawList();drawSum();
 loadHistory(()=>{if(!$('viewHist').hidden)drawHist()});
 }
