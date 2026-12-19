@@ -127,8 +127,8 @@ label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
 <section id="viewCat">
 <div class="wrap">
 <div class="pay" role="group" aria-label="To'lov turi">
-<button type="button" id="payNaqd" aria-pressed="true">💵 Naqd pul, NDSsiz</button>
-<button type="button" id="payPer" aria-pressed="false">💳 Pul o'tkazish, NDS bilan</button>
+<button type="button" id="payNaqd" aria-pressed="true">💵 Naqd pul, QQSsiz</button>
+<button type="button" id="payPer" aria-pressed="false">💳 Pul o'tkazish, QQS bilan</button>
 </div>
 <div class="chips" id="chips"></div>
 </div>
@@ -148,7 +148,7 @@ label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
 <button class="mi" id="pInfo" type="button"><span class="e">👤</span><span class="l">Ma'lumotlarim</span><span class="v" id="pInfoV">›</span></button>
 <button class="mi" id="pAddr" type="button"><span class="e">📍</span><span class="l">Manzilim</span><span class="v" id="pAddrV">Kiritilmagan</span></button>
 <button class="mi" id="pLoc" type="button"><span class="e">🧭</span><span class="l">Lokatsiyam</span><span class="v" id="pLocV">Aniqlash</span></button>
-<div class="mi"><span class="e">💳</span><span class="l">To'lov usullari</span><span class="v">Naqd pul, NDSsiz · Pul o'tkazish, NDS bilan</span></div>
+<div class="mi"><span class="e">💳</span><span class="l">To'lov usullari</span><span class="v">Naqd pul, QQSsiz · Pul o'tkazish, QQS bilan</span></div>
 <div class="mi"><span class="e">🕗</span><span class="l">Ish vaqti</span><span class="v g" id="pHours">08:00 – 16:30</span></div>
 </div>
 <div class="menu">
@@ -186,7 +186,7 @@ label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
 <h2 id="dlgT">Buyurtmani tasdiqlash</h2>
 <div class="lines" id="dlgLines"></div>
 <label>To'lov turi</label>
-<div class="seg"><button type="button" id="dNaqd" aria-pressed="true">💵 Naqd pul, NDSsiz</button><button type="button" id="dPer" aria-pressed="false">💳 Pul o'tkazish, NDS bilan</button></div>
+<div class="seg"><button type="button" id="dNaqd" aria-pressed="true">💵 Naqd pul, QQSsiz</button><button type="button" id="dPer" aria-pressed="false">💳 Pul o'tkazish, QQS bilan</button></div>
 <label for="name">Ismingiz</label><input id="name" autocomplete="name" placeholder="Ism familiya">
 <label for="phone">Telefon raqam</label><input id="phone" type="tel" autocomplete="tel" placeholder="+998 90 123 45 67">
 <label for="addr">Manzil</label><input id="addr" autocomplete="street-address" placeholder="Tuman, qishloq">
@@ -250,14 +250,14 @@ const ps=type==='Hammasi'?P:P.filter(p=>p.t===type);
 $('list').innerHTML=ps.map(p=>{const open=cart[p.id]!==undefined,q=cart[p.id]||0;return `<div class="item${open?' sel':''}">
 <div class="row1">${p.img?`<img class="bag photo" src="img/${p.id}.jpg?v=3" alt="${esc(p.n)} qopi" loading="lazy" width="64" height="80">`:`<span class="bag" style="background:${p.c}" aria-hidden="true">${esc(p.k)}</span>`}
 <span class="info"><b>${esc(p.n)}</b><small>${esc(p.s||p.t)} · 1 kg narxi</small></span>
-<span class="price">${som(price(p))}<small>${pay==='naqd'?'Naqd pul, NDSsiz':'Pul o\'tkazish, NDS bilan'}</small></span></div>
+<span class="price">${som(price(p))}<small>${pay==='naqd'?'Naqd pul, QQSsiz':'Pul o\'tkazish, QQS bilan'}</small></span></div>
 ${open?`<div class="qty"><label for="q-${p.id}">Necha kilogramm? (1 – 200 000 kg)</label>
 <div class="kgrow"><input id="q-${p.id}" data-id="${p.id}" inputmode="numeric" placeholder="masalan 500" value="${q||''}"><span>kg</span><button type="button" data-del="${p.id}" aria-label="Savatdan olib tashlash">✕</button></div>
 <div class="presets">${PRE.map(v=>`<button type="button" data-set="${v}" data-id="${p.id}">${num(v)} kg</button>`).join('')}</div>
 <div class="calc" id="c-${p.id}">${calcHtml(p)}</div></div>`:`<button type="button" class="add" data-open="${p.id}">＋ Savatga qo'shish</button>`}
 </div>`}).join('');
 }
-function drawSum(){const c=chosen();$('sumLabel').textContent=c.length?`${c.length} xil · ${kg(c.reduce((a,p)=>a+cart[p.id],0))}`:"Savat bo'sh — o'g'itni tanlang";$('sumVal').textContent=(pay==='naqd'?'Naqd pul, NDSsiz: ':'Pul o\'tkazish, NDS bilan: ')+som(total());$('orderBtn').disabled=!c.length}
+function drawSum(){const c=chosen();$('sumLabel').textContent=c.length?`${c.length} xil · ${kg(c.reduce((a,p)=>a+cart[p.id],0))}`:"Savat bo'sh — o'g'itni tanlang";$('sumVal').textContent=(pay==='naqd'?'Naqd pul, QQSsiz: ':'Pul o\'tkazish, QQS bilan: ')+som(total());$('orderBtn').disabled=!c.length}
 function setKg(id,v){v=Math.round(Number(v)||0);if(v>MAXKG)v=MAXKG;if(v<0)v=0;cart[id]=v;const p=P.find(x=>x.id===id);const c=$('c-'+id);if(c&&p)c.innerHTML=calcHtml(p);drawSum()}
 
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b){type=b.dataset.t;drawChips();drawList()}});
@@ -324,11 +324,11 @@ const groups={};history.forEach(o=>{const d=new Date(o.t),k=d.getFullYear()*12+d
 el.innerHTML=`<div class="stats">
 <div class="stat"><b>${som(sumOf(thisMonth))}</b><span>Shu oyda (${MONTHS[now.getMonth()]}) · ${thisMonth.length} ta buyurtma</span></div>
 <div class="stat"><b>${som(sumOf(thisYear))}</b><span>${now.getFullYear()}-yil · ${thisYear.length} ta buyurtma</span></div></div>`+
-Object.keys(groups).sort((a,b)=>b-a).map(k=>{const os=groups[k],y=Math.floor(k/12),m=k%12;return `<div class="month">${MONTHS[m]} ${y}<span>${os.length} ta · ${som(sumOf(os))}</span></div>`+os.map(o=>`<div class="order"><div class="h"><span>№${esc(o.id||'')} · ${fmtDate(o.t)}</span><span>${o.p==='per'?'💳 Pul o\'tkazish, NDS bilan':'💵 Naqd pul, NDSsiz'}</span></div>
+Object.keys(groups).sort((a,b)=>b-a).map(k=>{const os=groups[k],y=Math.floor(k/12),m=k%12;return `<div class="month">${MONTHS[m]} ${y}<span>${os.length} ta · ${som(sumOf(os))}</span></div>`+os.map(o=>`<div class="order"><div class="h"><span>№${esc(o.id||'')} · ${fmtDate(o.t)}</span><span>${o.p==='per'?'💳 Pul o\'tkazish, QQS bilan':'💵 Naqd pul, QQSsiz'}</span></div>
 <div class="t">${som(o.s)}</div><ul>${(o.i||[]).map(x=>`<li>${esc(x[0])} — ${kg(x[1])} × ${num(x[2])}</li>`).join('')}</ul>${track(o)}</div>`).join('')}).join('');
 }
 
-function drawDlg(){const c=chosen();$('dlgLines').innerHTML=c.map(p=>`<div><span>${esc(p.n)} · ${kg(cart[p.id])}</span><b>${som(cart[p.id]*price(p))}</b></div>`).join('')+`<div style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><span>Jami (${pay==='naqd'?'Naqd pul, NDSsiz':'Pul o\'tkazish, NDS bilan'})</span><b>${som(total())}</b></div>`}
+function drawDlg(){const c=chosen();$('dlgLines').innerHTML=c.map(p=>`<div><span>${esc(p.n)} · ${kg(cart[p.id])}</span><b>${som(cart[p.id]*price(p))}</b></div>`).join('')+`<div style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><span>Jami (${pay==='naqd'?'Naqd pul, QQSsiz':'Pul o\'tkazish, QQS bilan'})</span><b>${som(total())}</b></div>`}
 function openDlg(){loadProfile();drawDlg();$('err').textContent='';$('formBox').hidden=false;$('okBox').hidden=true;$('over').hidden=false}
 function closeDlg(){$('over').hidden=true}
 $('orderBtn').addEventListener('click',openDlg);
